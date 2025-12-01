@@ -4,36 +4,44 @@
 
 ## Usage
 
-- Development Context: `cargo run`
-  - Build and run the program
-  - This is the same as: `cargo build && ./target/debug/rust-oci-oracle-database`
+- **Docker (Container) Steps**
+  - Build the Docker image: `docker build -t rust-oci-oracle-database .`
+  - Run the Docker container: `docker run --env-file .env -it rust-oci-oracle-database`
+  - Run the script and delete afterwards: `docker run --env-file .env --rm sibyl-oracle`
+  - Debug the created container: `docker run -it sibyl-oracle /bin/bash` (To run the container and inspect it)
+    - echo $TNS_ADMIN
+    - ls -l $TNS_ADMIN
+    - cat $TNS_ADMIN/tnsnames.ora
 
-- Debug Context: `cargo build`
-  - Compiles the project into an executable binary: `./target/debug/rust-oci-oracle-database`
-  - Does not execute or run the binary
-  - Useful for running in a container environment
+- **Non-Docker Steps**
+  - You will need to export the .env to your terminal session: `source .env`
+  - Development Context: `cargo run`
+    - Build and run the program
+    - This is the same as: `cargo build && ./target/debug/rust-oci-oracle-database`
   
-- Production Context: `cargo build --release`
-  - Compiles the project into an optimized executable binary: `./target/release/rust-oci-oracle-database`
-  - Suitable for production environments
+  - Debug Context: `cargo build`
+    - Compiles the project into an executable binary: `./target/debug/rust-oci-oracle-database`
+    - Does not execute or run the binary
+    - Useful for running in a container environment
+    
+  - Production Context: `cargo build --release`
+    - Compiles the project into an optimized executable binary: `./target/release/rust-oci-oracle-database`
+    - Suitable for production environments
   
 ## Background + Dependencies
 
-- In order to run this project against a real oracle database, you will need to set the following environment variables into a `./cargo/config.toml` file:
+- In order to run this project against a real oracle database, you will need to set the following environment variables into a `.env` file:
   - `DBNAME`: The name of the Oracle database
   - `DBUSER`: The username for an account on the Oracle database
   - `DBPASS`: The password for the account on the Oracle database
-  
-- Using a `config.toml` file: [Config](https://doc.rust-lang.org/cargo/reference/config.html)  
 
 ```bash
-touch ./cargo/config.toml
+touch .env
 
-# Adjust content and add to config.toml
-[env]
-DBNAME = "..."
-DBUSER = "..."
-DBPASS = "..."
+# Adjust content and add to .env
+DBNAME=...
+DBUSER=...
+DBPASS=...
 ```
 
 Because this client depends on an OCI runtime environment, you will need to ensure that the OCI libraries are installed and configured on your system. 
