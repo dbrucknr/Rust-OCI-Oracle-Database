@@ -7,8 +7,8 @@
 - **Docker (Container) Steps**
   - Build the Docker image: `docker build -t rust-oci-oracle-database .`
   - Run the Docker container: `docker run --env-file .env -it rust-oci-oracle-database`
-  - Run the script and delete afterwards: `docker run --env-file .env --rm sibyl-oracle`
-  - Debug the created container: `docker run -it sibyl-oracle /bin/bash` (To run the container and inspect it)
+  - Run the script and delete afterwards: `docker run --env-file .env --rm rust-oci-oracle-database`
+  - Debug the created container: `docker run -it rust-oci-oracle-database /bin/bash` (To run the container and inspect it)
     - echo $TNS_ADMIN
     - ls -l $TNS_ADMIN
     - cat $TNS_ADMIN/tnsnames.ora
