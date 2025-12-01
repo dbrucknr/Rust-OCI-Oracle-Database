@@ -18,7 +18,6 @@ ENV RUSTFLAGS="-L /usr/lib/oracle/23/client64/lib"
 
 WORKDIR /app
 COPY . .
-COPY .cargo/config.toml /app/config.toml
 
 # Build Rust binary
 RUN cargo build --release
