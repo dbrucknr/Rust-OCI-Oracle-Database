@@ -1,1 +1,3 @@
 /target
+tnsnames.ora
+.env
