@@ -19,18 +19,21 @@
   
 ## Background + Dependencies
 
-- In order to run this project against a real oracle database, you will need to set the following environment variables into a `.env` file:
+- In order to run this project against a real oracle database, you will need to set the following environment variables into a `./cargo/config.toml` file:
   - `DBNAME`: The name of the Oracle database
   - `DBUSER`: The username for an account on the Oracle database
   - `DBPASS`: The password for the account on the Oracle database
   
-```bash
-touch .env
+- Using a `config.toml` file: [Config](https://doc.rust-lang.org/cargo/reference/config.html)  
 
-# Adjust content and add to  .env
-DBNAME=...
-DBUSER=...
-DBPASS=...
+```bash
+touch ./cargo/config.toml
+
+# Adjust content and add to config.toml
+[env]
+DBNAME = "..."
+DBUSER = "..."
+DBPASS = "..."
 ```
 
 Because this client depends on an OCI runtime environment, you will need to ensure that the OCI libraries are installed and configured on your system. 
